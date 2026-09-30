@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h2 class="mb-1">Hello, {{ current_user.name }}</h2><p class="text-muted mb-0">Financial overview for {{ month }}</p></div>
+  <form class="d-flex gap-2"><input class="form-control" type="month" name="month" value="{{ month }}"><button class="btn btn-outline-primary">View</button></form>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="metric"><span>Income</span><strong>₹{{ "%.2f"|format(analysis.income) }}</strong></div></div>
+  <div class="col-md-3"><div class="metric"><span>Expenses</span><strong>₹{{ "%.2f"|format(analysis.expenses) }}</strong></div></div>
+  <div class="col-md-3"><div class="metric"><span>Savings</span><strong>₹{{ "%.2f"|format(analysis.savings) }}</strong></div></div>
+  <div class="col-md-3"><div class="metric"><span>Savings rate</span><strong>{{ analysis.savings_rate }}%</strong></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-7"><div class="card shadow-sm border-0 h-100"><div class="card-body">
+    <h5>Spending by category</h5>
+    {% if categories %}<canvas id="spendingChart" height="180"></canvas>
+    {% else %}<p class="text-muted">Add expenses to see your spending pattern.</p>{% endif %}
+  </div></div></div>
+  <div class="col-lg-5"><div class="card shadow-sm border-0 h-100"><div class="card-body">
+    <h5>Advisor alerts</h5>
+    {% for alert in analysis.alerts %}<div class="alert alert-warning py-2">{{ alert }}</div>{% else %}<p class="text-success">No budget alerts for this month.</p>{% endfor %}
+    <a class="btn btn-primary" href="{{ url_for('main.insights', month=month) }}">View AI insights</a>
+  </div></div></div>
+</div>
+<div class="card shadow-sm border-0 mt-4"><div class="card-body">
+<h5>Recent expenses</h5>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="text-end">Amount</th></tr></thead><tbody>
+{% for item in recent_expenses %}<tr><td>{{ item.expense_date }}</td><td>{{ item.category }}</td><td>{{ item.description }}</td><td class="text-end">₹{{ "%.2f"|format(item.amount) }}</td></tr>
+{% else %}<tr><td colspan="4" class="text-muted">No expenses recorded.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+<script>
+const labels = {{ categories|tojson }};
+const values = {{ values|tojson }};
+if (labels.length) new Chart(document.getElementById('spendingChart'), {
+ type:'doughnut', data:{labels:labels, datasets:[{data:values}]},
+ options:{responsive:true, plugins:{legend:{position:'bottom'}}}
+});
+</script>
+{% endblock %}

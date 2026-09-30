@@ -1,0 +1,7 @@
+body { background: #f7f8fb; }
+.hero { background: linear-gradient(135deg, #eef4ff, #ffffff); }
+.metric { background: white; border-radius: 1rem; padding: 1.2rem; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+.metric span { display:block; color:#6c757d; font-size:.9rem; }
+.metric strong { display:block; font-size:1.6rem; margin-top:.25rem; }
+.card { border-radius: 1rem; }
+.ai-text { white-space: pre-wrap; line-height: 1.7; }

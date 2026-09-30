@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}AI Insights{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2>AI financial insights</h2><p class="text-muted">Analysis for {{ month }}</p></div></div>
+{% if ai_text %}
+<div class="card border-0 shadow-sm mb-4"><div class="card-body"><h5>AI provider summary</h5><div class="ai-text">{{ ai_text }}</div></div></div>
+{% endif %}
+<div class="row g-4">
+<div class="col-lg-6"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h5>Observations</h5>
+{% for alert in analysis.alerts %}<div class="alert alert-warning">{{ alert }}</div>{% else %}<p class="text-success">No critical budget alerts were detected.</p>{% endfor %}
+<p>Your recorded savings rate is <strong>{{ analysis.savings_rate }}%</strong>.</p>
+</div></div></div>
+<div class="col-lg-6"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h5>Actionable suggestions</h5><ul class="list-group list-group-flush">
+{% for item in analysis.recommendations %}<li class="list-group-item">{{ item }}</li>{% else %}<li class="list-group-item">Add more financial records for personalized suggestions.</li>{% endfor %}
+</ul></div></div></div>
+</div>
+{% endblock %}
